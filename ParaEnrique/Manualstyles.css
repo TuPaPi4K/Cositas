@@ -1,0 +1,71 @@
+        body {
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Degradado morado exacto del login */
+        .gradient-purple {
+            background: linear-gradient(135deg, #7b00f1 0%, #9333ea 100%);
+        }
+        
+        /* Iconos morados */
+        .icon-morado {
+            color: #7b00f1;
+        }
+        
+        /* Transiciones suaves */
+        .transition-smooth {
+            transition: all 0.3s ease;
+        }
+        
+        /* Hover en tarjetas */
+        .card-hover:hover {
+            border-color: #7b00f1;
+            background-color: #f3e8ff;
+        }
+        
+        /* Sombras suaves */
+        .shadow-card {
+            box-shadow: 0 4px 6px -1px rgba(123, 0, 241, 0.1), 0 2px 4px -1px rgba(123, 0, 241, 0.06);
+        }
+        
+        /* Optimización para impresión PDF */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            
+            body {
+                background: white !important;
+            }
+            
+            .break-after {
+                page-break-after: always;
+            }
+            
+            .break-inside-avoid {
+                page-break-inside: avoid;
+            }
+        }
+        
+        /* Scroll suave */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Títulos con animación */
+        .section-title {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #7b00f1, #9333ea);
+            border-radius: 2px;
+        }

@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes - Sistema Na'Guara</title>
+    <link rel="stylesheet" href="reportes.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="min-h-full">
+    <main class="container mx-auto p-6 max-w-7xl">
+        <header class="card p-6 mb-6 fade-in">
+            <div class="breadcrumb">
+                <a href="../index.html">Dashboard</a> /
+                <span>Reportes</span>
+            </div>
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-800 mb-2">
+                        <i class="fas fa-chart-bar mr-3 text-purple-600"></i>
+                        Reportes del Sistema
+                    </h1>
+                    <p class="text-gray-600">Genera y visualiza reportes de tu negocio</p>
+                </div>
+                <div class="text-right">
+                    <div class="role-badge role-super-admin mb-2" id="user-role">Super Administrador</div>
+                    <p class="text-sm text-gray-500" id="user-permissions">Acceso completo</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-6" id="main-screen">
+            <section class="lg:col-span-4">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                    <div class="category-card" data-category="operacion">
+                        <div class="category-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h3 class="category-title">Reportes de Operación</h3>
+                        <p class="category-description">Ventas, Compras e Inventario</p>
+                    </div>
+                    <div class="category-card" data-category="supervision">
+                        <div class="category-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3 class="category-title">Reportes de Supervisión</h3>
+                        <p class="category-description">Stock mínimo y Cierre de caja</p>
+                    </div>
+                    <div class="category-card" data-category="gerenciales">
+                        <div class="category-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 class="category-title">Reportes Gerenciales</h3>
+                        <p class="category-description">Análisis estratégico y KPIs</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Reportes de Operación -->
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 hidden" id="operacion-screen">
+            <aside class="lg:col-span-1">
+                <div class="card p-6 fade-in">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                        <i class="fas fa-filter mr-2"></i> Filtros
+                    </h3>
+                    <div class="filter-section">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Rango de Fechas</label>
+                        <div class="space-y-3">
+                            <input type="date" id="date-from" class="input-field">
+                            <input type="date" id="date-to" class="input-field">
+                        </div>
+                    </div>
+                    <div class="filter-section">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Método de Pago</label>
+                        <select id="payment-method" class="input-field">
+                            <option value="">Todos</option>
+                            <option value="efectivo">Efectivo</option>
+                            <option value="movil">Móvil</option>
+                            <option value="transferencia">Transferencia</option>
+                            <option value="punto">Punto de Venta</option>
+                        </select>
+                    </div>
+                    <div class="space-y-3 mt-4">
+                        <button id="apply-filters" class="btn-primary w-full"><i class="fas fa-search mr-2"></i>Aplicar</button>
+                        <button id="clear-filters" class="btn-secondary w-full"><i class="fas fa-times mr-2"></i>Limpiar</button>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="lg:col-span-3">
+                <div class="card p-6 mb-6 fade-in">
+                    <div class="flex items-center justify-between mb-4">
+                        <button class="btn-secondary" id="back-to-main"><i class="fas fa-arrow-left mr-2"></i>Volver</button>
+                        <h3 class="text-lg font-semibold text-gray-800">Reportes de Operación</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-3" id="report-tabs">
+                        <button class="tab-button active" data-report="ventas"><i class="fas fa-shopping-cart mr-2"></i>Ventas</button>
+                        <button class="tab-button" data-report="compras"><i class="fas fa-truck mr-2"></i>Compras</button>
+                        <button class="tab-button" data-report="inventario"><i class="fas fa-boxes mr-2"></i>Inventario</button>
+                    </div>
+                    <div id="period-selector" class="mt-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Período:</label>
+                        <div class="flex gap-2">
+                            <button class="tab-button active" data-period="diario">Diario</button>
+                            <button class="tab-button" data-period="semanal">Semanal</button>
+                            <button class="tab-button" data-period="mensual">Mensual</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6" id="stats-section">
+                    <div class="stats-card fade-in">
+                        <div class="stats-number" id="stat-1">0</div>
+                        <div class="stats-label">Total</div>
+                    </div>
+                    <div class="stats-card fade-in">
+                        <div class="stats-number" id="stat-2">0</div>
+                        <div class="stats-label">Transacciones</div>
+                    </div>
+                    <div class="stats-card fade-in">
+                        <div class="stats-number" id="stat-3">0</div>
+                        <div class="stats-label">Promedio</div>
+                    </div>
+                </div>
+
+                <div class="card p-6 mb-6 fade-in" id="visualization-panel">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-gray-800" id="chart-title"><i class="fas fa-chart-line mr-2"></i>Reporte de Ventas</h3>
+                        <div class="flex items-center space-x-3">
+                            <button id="view-chart" class="btn-info active"><i class="fas fa-chart-bar mr-2"></i>Gráfico</button>
+                            <button id="view-table" class="btn-info"><i class="fas fa-table mr-2"></i>Tabla</button>
+                        </div>
+                    </div>
+                    <div id="chart-section">
+                        <div class="chart-container" style="height: 400px; position: relative;">
+                            <canvas id="main-chart"></canvas>
+                        </div>
+                    </div>
+                    <div id="table-section" class="hidden">
+                        <div class="overflow-x-auto">
+                            <table class="table w-full">
+                                <thead><tr id="table-headers"></tr></thead>
+                                <tbody id="table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div id="loading-state" class="loading hidden py-12 text-center">
+                        <i class="fas fa-spinner fa-spin text-4xl text-purple-600"></i>
+                        <p class="mt-2 text-gray-500">Cargando datos...</p>
+                    </div>
+                    <div id="empty-state" class="text-center py-12 hidden">
+                        <i class="fas fa-chart-bar text-6xl text-gray-300 mb-4"></i>
+                        <h3 class="text-lg font-semibold text-gray-600">No hay datos disponibles</h3>
+                    </div>
+                </div>
+
+                <div class="card p-6 fade-in">
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <div class="flex items-center space-x-3">
+                            <button id="generate-report" class="btn-primary"><i class="fas fa-sync-alt mr-2"></i>Actualizar</button>
+                            <button id="export-pdf" class="btn-danger"><i class="fas fa-file-pdf mr-2"></i>PDF</button>
+                        </div>
+                        <button id="export-excel" class="btn-success"><i class="fas fa-file-excel mr-2"></i>Excel</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Reportes de Supervisión -->
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 hidden" id="supervision-screen">
+            <aside class="lg:col-span-1">
+                <div class="card p-6 fade-in">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                        <i class="fas fa-filter mr-2"></i> Filtros
+                    </h3>
+                    <div class="filter-section">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Rango de Fechas</label>
+                        <div class="space-y-3">
+                            <input type="date" id="sup-date-from" class="input-field">
+                            <input type="date" id="sup-date-to" class="input-field">
+                        </div>
+                    </div>
+                    <div class="space-y-3 mt-4">
+                        <button id="sup-apply-filters" class="btn-primary w-full"><i class="fas fa-search mr-2"></i>Aplicar</button>
+                        <button id="sup-clear-filters" class="btn-secondary w-full"><i class="fas fa-times mr-2"></i>Limpiar</button>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="lg:col-span-3">
+                <div class="card p-6 mb-6 fade-in">
+                    <div class="flex items-center justify-between mb-4">
+                        <button class="btn-secondary" id="back-to-main-sup"><i class="fas fa-arrow-left mr-2"></i>Volver</button>
+                        <h3 class="text-lg font-semibold text-gray-800">Reportes de Supervisión</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-3" id="sup-report-tabs">
+                        <button class="tab-button active" data-report="productoMasVendido"><i class="fas fa-trophy mr-2"></i>Producto Más Vendido</button>
+                        <button class="tab-button" data-report="stockMinimo"><i class="fas fa-exclamation-triangle mr-2"></i>Stock Mínimo</button>
+                        <button class="tab-button" data-report="cierreCaja"><i class="fas fa-cash-register mr-2"></i>Cierre de Caja</button>
+                    </div>
+                    <div id="cierre-period-selector" class="mt-4 hidden">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Período:</label>
+                        <div class="flex gap-2">
+                            <button class="tab-button active" data-period="diario">Diario</button>
+                            <button class="tab-button" data-period="semanal">Semanal</button>
+                            <button class="tab-button" data-period="mensual">Mensual</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6" id="sup-stats-section">
+                    <div class="stats-card fade-in">
+                        <div class="stats-number" id="sup-stat-1">0</div>
+                        <div class="stats-label">Total</div>
+                    </div>
+                    <div class="stats-card fade-in">
+                        <div class="stats-number" id="sup-stat-2">0</div>
+                        <div class="stats-label">Transacciones</div>
+                    </div>
+                    <div class="stats-card fade-in">
+                        <div class="stats-number" id="sup-stat-3">0</div>
+                        <div class="stats-label">Promedio</div>
+                    </div>
+                </div>
+
+                <div class="card p-6 mb-6 fade-in" id="sup-visualization-panel">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-gray-800" id="sup-chart-title"><i class="fas fa-chart-line mr-2"></i>Productos con Stock Mínimo</h3>
+                        <div class="flex items-center space-x-3">
+                            <button id="sup-view-chart" class="btn-info active"><i class="fas fa-chart-bar mr-2"></i>Gráfico</button>
+                            <button id="sup-view-table" class="btn-info"><i class="fas fa-table mr-2"></i>Tabla</button>
+                        </div>
+                    </div>
+                    <div id="sup-chart-section">
+                        <div class="chart-container" style="height: 400px; position: relative;">
+                            <canvas id="sup-main-chart"></canvas>
+                        </div>
+                    </div>
+                    <div id="sup-table-section" class="hidden">
+                        <div class="overflow-x-auto">
+                            <table class="table w-full">
+                                <thead><tr id="sup-table-headers"></tr></thead>
+                                <tbody id="sup-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div id="sup-loading-state" class="loading hidden py-12 text-center">
+                        <i class="fas fa-spinner fa-spin text-4xl text-purple-600"></i>
+                        <p class="mt-2 text-gray-500">Cargando datos...</p>
+                    </div>
+                    <div id="sup-empty-state" class="text-center py-12 hidden">
+                        <i class="fas fa-chart-bar text-6xl text-gray-300 mb-4"></i>
+                        <h3 class="text-lg font-semibold text-gray-600">No hay datos disponibles</h3>
+                    </div>
+                </div>
+
+                <div class="card p-6 fade-in">
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <div class="flex items-center space-x-3">
+                            <button id="sup-generate-report" class="btn-primary"><i class="fas fa-sync-alt mr-2"></i>Actualizar</button>
+                            <button id="sup-export-pdf" class="btn-danger"><i class="fas fa-file-pdf mr-2"></i>PDF</button>
+                        </div>
+                        <button id="sup-export-excel" class="btn-success"><i class="fas fa-file-excel mr-2"></i>Excel</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Reportes Gerenciales -->
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 hidden" id="gerenciales-screen">
+            <aside class="lg:col-span-1">
+                <div class="card p-6 fade-in">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">
+                        <i class="fas fa-filter mr-2"></i> Filtros
+                    </h3>
+                    <div class="filter-section" id="ger-periodo-section">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Período</label>
+                        <select id="ger-periodo" class="input-field">
+                            <option value="mes">Mes Actual</option>
+                            <option value="trimestre">Trimestre</option>
+                            <option value="año">Año</option>
+                        </select>
+                    </div>
+                    <div class="filter-section" id="ger-tipo-section" style="display:none;">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Tipo de Comparación</label>
+                        <select id="ger-tipo-comparacion" class="input-field">
+                            <option value="mensual">Mensual (12 meses)</option>
+                            <option value="anual">Anual (3 años)</option>
+                        </select>
+                    </div>
+                    <div class="filter-section" id="ger-limite-section" style="display:none;">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Productos a Mostrar</label>
+                        <select id="ger-limite" class="input-field">
+                            <option value="10">Top 10</option>
+                            <option value="20" selected>Top 20</option>
+                            <option value="50">Top 50</option>
+                        </select>
+                    </div>
+                    <div class="space-y-3 mt-4">
+                        <button id="ger-apply-filters" class="btn-primary w-full"><i class="fas fa-search mr-2"></i>Aplicar</button>
+                        <button id="ger-clear-filters" class="btn-secondary w-full"><i class="fas fa-times mr-2"></i>Limpiar</button>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="lg:col-span-3">
+                <div class="card p-6 mb-6 fade-in">
+                    <div class="flex items-center justify-between mb-4">
+                        <button class="btn-secondary" id="back-to-main-ger"><i class="fas fa-arrow-left mr-2"></i>Volver</button>
+                        <h3 class="text-lg font-semibold text-gray-800">Reportes Gerenciales</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-3" id="ger-report-tabs">
+                        <button class="tab-button active" data-report="rentabilidad"><i class="fas fa-dollar-sign mr-2"></i>Rentabilidad</button>
+                        <button class="tab-button" data-report="comparativo"><i class="fas fa-chart-line mr-2"></i>Comparativo Ventas</button>
+                        <button class="tab-button" data-report="kpis"><i class="fas fa-tachometer-alt mr-2"></i>KPIs</button>
+                    </div>
+                </div>
+
+                <!-- Estadísticas -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6" id="ger-stats-section">
+                    <div class="stats-card fade-in">
+                        <div class="stats-number" id="ger-stat-1">$0</div>
+                        <div class="stats-label">Total</div>
+                    </div>
+                    <div class="stats-card fade-in">
+                        <div class="stats-number" id="ger-stat-2">0</div>
+                        <div class="stats-label">Productos</div>
+                    </div>
+                    <div class="stats-card fade-in">
+                        <div class="stats-number" id="ger-stat-3">$0</div>
+                        <div class="stats-label">Promedio</div>
+                    </div>
+                </div>
+
+                <!-- Panel de KPIs (solo visible en reporte KPIs) -->
+                <div id="kpis-panel" class="hidden mb-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div class="card p-6 fade-in">
+                            <h4 class="text-md font-semibold text-gray-700 mb-3"><i class="fas fa-shopping-cart mr-2 text-green-600"></i>Ventas</h4>
+                            <div class="space-y-2">
+                                <div class="flex justify-between">
+                                    <span class="text-sm text-gray-600">Total:</span>
+                                    <span class="font-semibold" id="kpi-ventas-total">$0</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-sm text-gray-600">Transacciones:</span>
+                                    <span class="font-semibold" id="kpi-ventas-transacciones">0</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-sm text-gray-600">Ticket Promedio:</span>
+                                    <span class="font-semibold" id="kpi-ventas-ticket">$0</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card p-6 fade-in">
+                            <h4 class="text-md font-semibold text-gray-700 mb-3"><i class="fas fa-users mr-2 text-blue-600"></i>Clientes</h4>
+                            <div class="space-y-2">
+                                <div class="flex justify-between">
+                                    <span class="text-sm text-gray-600">Activos:</span>
+                                    <span class="font-semibold" id="kpi-clientes-activos">0</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-sm text-gray-600">Recurrentes:</span>
+                                    <span class="font-semibold" id="kpi-clientes-recurrentes">0</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-sm text-gray-600">Tasa Retención:</span>
+                                    <span class="font-semibold" id="kpi-clientes-retencion">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card p-6 fade-in">
+                            <h4 class="text-md font-semibold text-gray-700 mb-3"><i class="fas fa-boxes mr-2 text-purple-600"></i>Inventario</h4>
+                            <div class="space-y-2">
+                                <div class="flex justify-between">
+                                    <span class="text-sm text-gray-600">Rotación:</span>
+                                    <span class="font-semibold" id="kpi-inventario-rotacion">0</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-sm text-gray-600">Stock Promedio:</span>
+                                    <span class="font-semibold" id="kpi-inventario-stock">0</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-sm text-gray-600">Total Vendido:</span>
+                                    <span class="font-semibold" id="kpi-inventario-vendido">0</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card p-6 fade-in">
+                            <h4 class="text-md font-semibold text-gray-700 mb-3"><i class="fas fa-chart-pie mr-2 text-orange-600"></i>Rentabilidad</h4>
+                            <div class="space-y-2">
+                                <div class="flex justify-between">
+                                    <span class="text-sm text-gray-600">Ingresos:</span>
+                                    <span class="font-semibold text-green-600" id="kpi-rentabilidad-ingresos">$0</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-sm text-gray-600">Costos:</span>
+                                    <span class="font-semibold text-red-600" id="kpi-rentabilidad-costos">$0</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-sm text-gray-600">Ganancia Neta:</span>
+                                    <span class="font-semibold text-blue-600" id="kpi-rentabilidad-ganancia">$0</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-sm text-gray-600">Margen:</span>
+                                    <span class="font-semibold" id="kpi-rentabilidad-margen">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visualización -->
+                <div class="card p-6 mb-6 fade-in" id="ger-visualization-panel">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-gray-800" id="ger-chart-title"><i class="fas fa-chart-line mr-2"></i>Rentabilidad por Producto</h3>
+                        <div class="flex items-center space-x-3">
+                            <button id="ger-view-chart" class="btn-info active"><i class="fas fa-chart-bar mr-2"></i>Gráfico</button>
+                            <button id="ger-view-table" class="btn-info"><i class="fas fa-table mr-2"></i>Tabla</button>
+                        </div>
+                    </div>
+                    <div id="ger-chart-section">
+                        <div class="chart-container" style="height: 400px; position: relative;">
+                            <canvas id="ger-main-chart"></canvas>
+                        </div>
+                    </div>
+                    <div id="ger-table-section" class="hidden">
+                        <div class="overflow-x-auto">
+                            <table class="table w-full">
+                                <thead><tr id="ger-table-headers"></tr></thead>
+                                <tbody id="ger-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div id="ger-loading-state" class="loading hidden py-12 text-center">
+                        <i class="fas fa-spinner fa-spin text-4xl text-purple-600"></i>
+                        <p class="mt-2 text-gray-500">Cargando datos...</p>
+                    </div>
+                    <div id="ger-empty-state" class="text-center py-12 hidden">
+                        <i class="fas fa-chart-bar text-6xl text-gray-300 mb-4"></i>
+                        <h3 class="text-lg font-semibold text-gray-600">No hay datos disponibles</h3>
+                    </div>
+                </div>
+
+                <!-- Top Productos (solo para KPIs) -->
+                <div id="top-productos-panel" class="card p-6 mb-6 fade-in hidden">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4"><i class="fas fa-star mr-2"></i>Top 5 Productos Más Vendidos</h3>
+                    <div id="top-productos-list" class="space-y-3"></div>
+                </div>
+
+                <!-- Botones de acción -->
+                <div class="card p-6 fade-in">
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <div class="flex items-center space-x-3">
+                            <button id="ger-generate-report" class="btn-primary"><i class="fas fa-sync-alt mr-2"></i>Actualizar</button>
+                            <button id="ger-export-pdf" class="btn-danger"><i class="fas fa-file-pdf mr-2"></i>PDF</button>
+                        </div>
+                        <button id="ger-export-excel" class="btn-success"><i class="fas fa-file-excel mr-2"></i>Excel</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="../auth-check.js"></script>
+    <script src="reportes.js"></script> </body>
+</html>

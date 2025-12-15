@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="es">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manual de Usuario - Sistema Naguara</title>
+  <link rel="icon" href="C:\Users\Lorena\OneDrive\Descargas\Imágenes\Login\logo.png" type="image/x-icon">
+  <script src="https://cdn.tailwindcss.com"></script><!-- Tailwind CSS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"><!-- Google Fonts - Inter -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="Manualstyles.css"><!-- Estilos personalizados -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><!-- Font Awesome 6.4.0 -->
+  <!-- jsPDF y html2canvas para generar PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  
+  <style>
+    #exportPdfBtn {
+      background-color: #ffffff !important;
+      color: #7b00f1 !important;
+      padding: 16px 32px !important;
+      border-radius: 12px !important;
+      font-weight: bold !important;
+      font-size: 18px !important;
+      border: none !important;
+      cursor: pointer !important;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1) !important;
+      transition: all 0.3s ease !important;
+      display: inline-block !important;
+      margin-top: 20px !important;
+      margin-bottom: 15px !important;
+      font-family: 'Inter', sans-serif !important;
+    }
+    
+    #exportPdfBtn:hover {
+      background-color: #f3e8ff !important;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15) !important;
+      transform: scale(1.05) !important;
+    }
+    
+    #exportPdfBtn:disabled {
+      opacity: 0.7 !important;
+      cursor: not-allowed !important;
+    }
+    
+    .pdf-button-container {
+      margin-top: 30px !important;
+      text-align: center !important;
+    }
+    
+    .pdf-info-text {
+      color: #e9d5ff !important;
+      font-size: 14px !important;
+      margin-top: 12px !important;
+      margin-bottom: 0 !important;
+    }
+  </style>
+
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="bg-gray-50"><!-- HERO SECTION - Idéntico al Login -->
+  <header class="gradient-purple text-white py-20 px-6 text-center shadow-2xl">
+   <div class="max-w-4xl mx-auto">
+    <div class="mb-6"><i class="fas fa-book-open text-6xl mb-4 animate-pulse"></i>
+    </div>
+    <h1 class="text-5xl md:text-6xl font-bold mb-4 tracking-tight">Manual de Usuario</h1>
+    <p class="text-xl md:text-2xl text-purple-100 mb-6">Sistema Administrativo Naguara</p>
+    <div class="inline-block bg-white/20 backdrop-blur-sm px-6 py-3 rounded-full text-sm font-semibold"><i class="fas fa-calendar-alt mr-2"></i> Versión 1.0 | 2025
+    </div>
+    <div style="margin-top: 40px; text-align: center;">
+     <button id="exportPdfBtn"><i class="fas fa-file-pdf"></i> Exportar Manual Completo (PDF)</button>
+     <p class="pdf-info-text"><i class="fas fa-info-circle"></i> Cada sección se exportará en una página separada</p>
+    </div>
+   </div>
+  </header>
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="max-w-6xl mx-auto px-6 py-12">
+    <!-- ÍNDICE CON TARJETAS INTERACTIVAS -->
+   <section class="bg-white rounded-2xl shadow-xl p-8 md:p-12 mb-12 border border-gray-100 break-inside-avoid">
+    <h2 class="text-3xl font-bold text-black mb-2 flex items-center gap-3 section-title"><i class="fas fa-file-alt icon-morado text-2xl"></i> Índice de Contenidos</h2>
+    <div class="grid md:grid-cols-2 gap-6 mt-12">
+    <!-- Tarjeta 1: Introducción --> 
+     <a href="#introduccion" class="group p-6 rounded-xl border-2 border-gray-200 card-hover transition-smooth shadow-card">
+      <div class="flex items-start gap-4"><i class="fas fa-graduation-cap icon-morado text-2xl mt-1"></i>
+       <div>
+        <h3 class="font-bold text-black text-lg mb-2 group-hover:text-purple-700 transition-smooth">1. Introducción al Sistema</h3>
+        <p class="text-sm text-gray-600 m-0">Conoce qué es el Sistema Naguara y para qué sirve</p>
+       </div>
+      </div></a> 
+      <!-- Tarjeta 2: Módulos --> 
+       <a href="#modulos" class="group p-6 rounded-xl border-2 border-gray-200 card-hover transition-smooth shadow-card">
+      <div class="flex items-start gap-4"><i class="fas fa-th-large icon-morado text-2xl mt-1"></i>
+       <div>
+        <h3 class="font-bold text-black text-lg mb-2 group-hover:text-purple-700 transition-smooth">2. Descripción de los Módulos</h3>
+        <p class="text-sm text-gray-600 m-0">Descripción general módulos del sistema</p>
+       </div>
+      </div></a> 
+      <!-- Tarjeta 3: Inventario --> 
+       <a href="#inventario" class="group p-6 rounded-xl border-2 border-gray-200 card-hover transition-smooth shadow-card">
+      <div class="flex items-start gap-4"><i class="fas fa-boxes icon-morado text-2xl mt-1"></i>
+       <div>
+        <h3 class="font-bold text-black text-lg mb-2 group-hover:text-purple-700 transition-smooth">3. Módulo de Inventario</h3>
+        <p class="text-sm text-gray-600 m-0">Cómo registrar y gestionar tus productos</p>
+       </div>
+      </div></a> 
+      <!-- Tarjeta 4: Compras --> 
+       <a href="#compras" class="group p-6 rounded-xl border-2 border-gray-200 card-hover transition-smooth shadow-card">
+      <div class="flex items-start gap-4"><i class="fas fa-shopping-cart icon-morado text-2xl mt-1"></i>
+       <div>
+        <h3 class="font-bold text-black text-lg mb-2 group-hover:text-purple-700 transition-smooth">4. Módulo de Compras</h3>
+        <p class="text-sm text-gray-600 m-0">Registra tus compras a proveedores</p>
+       </div>
+      </div></a> 
+      <!-- Tarjeta 5: Ventas --> 
+       <a href="#ventas" class="group p-6 rounded-xl border-2 border-gray-200 card-hover transition-smooth shadow-card">
+      <div class="flex items-start gap-4"><i class="fas fa-cash-register icon-morado text-2xl mt-1"></i>
+       <div>
+        <h3 class="font-bold text-black text-lg mb-2 group-hover:text-purple-700 transition-smooth">5. Módulo de Ventas</h3>
+        <p class="text-sm text-gray-600 m-0">Punto de venta y generación de facturas</p>
+       </div>
+      </div></a> 
+      <!-- Tarjeta 6: Configuración --> 
+       <a href="#configuracion" class="group p-6 rounded-xl border-2 border-gray-200 card-hover transition-smooth shadow-card">
+      <div class="flex items-start gap-4"><i class="fas fa-cog icon-morado text-2xl mt-1"></i>
+       <div>
+        <h3 class="font-bold text-black text-lg mb-2 group-hover:text-purple-700 transition-smooth">6. Módulo de Configuración</h3>
+        <p class="text-sm text-gray-600 m-0">Ajustes generales del sistema</p>
+       </div>
+      </div></a> 
+      <!-- Tarjeta 7: Problemas --> 
+       <a href="#problemas" class="group p-6 rounded-xl border-2 border-gray-200 card-hover transition-smooth shadow-card">
+      <div class="flex items-start gap-4"><i class="fas fa-question-circle icon-morado text-2xl mt-1"></i>
+       <div>
+        <h3 class="font-bold text-black text-lg mb-2 group-hover:text-purple-700 transition-smooth">7. Solución de Problemas Comunes</h3>
+        <p class="text-sm text-gray-600 m-0">Respuestas a problemas frecuentes</p>
+       </div>
+      </div></a>
+    </div>
+   </section>
+   <!-- SECCIÓN 1: INTRODUCCIÓN -->
+   <section id="introduccion" class="bg-white rounded-2xl shadow-xl p-8 md:p-12 mb-12 border border-gray-100 break-after">
+    <h2 class="text-4xl font-bold text-black mb-8 flex items-center gap-3 section-title"><i class="fas fa-graduation-cap icon-morado"></i> 1. Introducción al Sistema</h2>
+    <div class="prose max-w-none">
+     <p class="text-black text-lg leading-relaxed mb-6">El <strong>Sistema Administrativo Naguara</strong> es una solución completa diseñada para gestionar de manera eficiente todos los aspectos operativos de tu negocio. Este sistema te permite controlar tu inventario, registrar compras y ventas, y gestionar la facturación cumpliendo con las normativas fiscales venezolanas.</p>
+     <h3 class="text-2xl font-bold text-black mt-10 mb-6 flex items-center gap-3"><i class="fas fa-bullseye icon-morado"></i> Objetivos del Sistema</h3>
+     <div class="grid md:grid-cols-2 gap-6 mb-10">
+      <div class="p-6 border-l-4 border-purple-500 bg-purple-50 rounded-lg">
+       <div class="flex items-start gap-3"><i class="fas fa-warehouse icon-morado text-xl mt-1"></i>
+        <div>
+         <h4 class="font-bold text-black mb-2">Control total del inventario</h4>
+         <p class="text-black text-sm m-0">Conoce en tiempo real qué productos tienes, cuántos y su estado</p>
+        </div>
+       </div>
+      </div>
+      <div class="p-6 border-l-4 border-green-500 bg-green-50 rounded-lg">
+       <div class="flex items-start gap-3"><i class="fas fa-truck icon-morado text-xl mt-1"></i>
+        <div>
+         <h4 class="font-bold text-black mb-2">Gestión de compras</h4>
+         <p class="text-black text-sm m-0">Registra tus compras a proveedores y mantén actualizado tu stock</p>
+        </div>
+       </div>
+      </div>
+      <div class="p-6 border-l-4 border-blue-500 bg-blue-50 rounded-lg">
+       <div class="flex items-start gap-3"><i class="fas fa-receipt icon-morado text-xl mt-1"></i>
+        <div>
+         <h4 class="font-bold text-black mb-2">Punto de venta eficiente</h4>
+         <p class="text-black text-sm m-0">Genera facturas rápidas con cálculo automático de IVA</p>
+        </div>
+       </div>
+      </div>
+      <div class="p-6 border-l-4 border-yellow-500 bg-yellow-50 rounded-lg">
+       <div class="flex items-start gap-3"><i class="fas fa-balance-scale icon-morado text-xl mt-1"></i>
+        <div>
+         <h4 class="font-bold text-black mb-2">Cumplimiento fiscal</h4>
+         <p class="text-black text-sm m-0">Facturación acorde a las leyes venezolanas (IVA, productos exentos/gravados)</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   
+   <!-- SECCIÓN 2: DESCRIPCIÓN DE MÓDULOS -->
+   <section id="modulos" class="bg-white rounded-2xl shadow-xl p-8 md:p-12 mb-12 border border-gray-100 break-after">
+    <h2 class="text-4xl font-bold text-black mb-8 flex items-center gap-3 section-title"><i class="fas fa-th-large icon-morado"></i> 2. Descripción de los Módulos</h2>
+    <p class="text-black text-lg leading-relaxed mb-8">El sistema está organizado en módulos especializados que facilitan la gestión de cada área de tu negocio:</p>
+    <div class="overflow-x-auto">
+     <table class="w-full border-collapse rounded-lg overflow-hidden shadow-lg">
+      <thead class="gradient-purple text-white">
+       <tr>
+        <th class="p-4 text-left font-bold">Módulo</th>
+        <th class="p-4 text-left font-bold">Descripción</th>
+        <th class="p-4 text-left font-bold">Funciones Principales</th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr class="bg-white hover:bg-purple-50 transition-smooth border-b border-gray-200">
+        <td class="p-4">
+         <div class="flex items-center gap-2"><i class="fas fa-boxes icon-morado"></i> <strong class="text-black">Inventario</strong>
+         </div></td>
+        <td class="p-4 text-black">Control completo de productos</td>
+        <td class="p-4 text-black"><li class="text-black flex items-start gap-2"><i class="fas fa-circle text-xs text-purple-500 mt-1.5"></i> Leer, crear, editar y eliminar productos<br>
+         <li class="text-black flex items-start gap-2"><i class="fas fa-circle text-xs text-purple-500 mt-1.5"></i> Controlar stock y alertas</td>
+       </tr>
+       <tr class="bg-gray-50 hover:bg-purple-50 transition-smooth border-b border-gray-200">
+        <td class="p-4">
+         <div class="flex items-center gap-2"><i class="fas fa-shopping-cart icon-morado"></i> <strong class="text-black">Compras</strong>
+         </div></td>
+        <td class="p-4 text-black">Registro de compras a proveedores</td>
+        <td class="p-4 text-black"><li class="text-black flex items-start gap-2"><i class="fas fa-circle text-xs text-purple-500 mt-1.5"></i> Registrar compras<br>
+         <li class="text-black flex items-start gap-2"><i class="fas fa-circle text-xs text-purple-500 mt-1.5"></i> Actualizar inventario automáticamente</td>
+       </tr>
+       <tr class="bg-white hover:bg-purple-50 transition-smooth border-b border-gray-200">
+        <td class="p-4">
+         <div class="flex items-center gap-2"><i class="fas fa-cash-register icon-morado"></i> <strong class="text-black">Ventas</strong>
+         </div></td>
+        <td class="p-4 text-black">Ventas a clientes y facturación</td>
+        <td class="p-4 text-black"> 
+        <li class="text-black flex items-start gap-2"><i class="fas fa-circle text-xs text-purple-500 mt-1.5"></i>  Realizar ventas a clientes<br>
+        <li class="text-black flex items-start gap-2"><i class="fas fa-circle text-xs text-purple-500 mt-1.5"></i> Calcular IVA automáticamente<br>
+        <li class="text-black flex items-start gap-2"><i class="fas fa-circle text-xs text-purple-500 mt-1.5"></i>  Generar facturas<br>
+        <li class="text-black flex items-start gap-2"><i class="fas fa-circle text-xs text-purple-500 mt-1.5"></i>  Descontar stock</td>
+       </tr>
+       <tr class="bg-gray-50 hover:bg-purple-50 transition-smooth">
+        <td class="p-4">
+         <div class="flex items-center gap-2"><i class="fas fa-cog icon-morado"></i> <strong class="text-black">Configuración</strong>
+         </div></td>
+        <td class="p-4 text-black">Ajustes del sistema</td>
+        <td class="p-4 text-black">
+         <li class="text-black flex items-start gap-2"><i class="fas fa-circle text-xs text-purple-500 mt-1.5"></i> Informacion de la empresa<br>
+         <li class="text-black flex items-start gap-2"><i class="fas fa-circle text-xs text-purple-500 mt-1.5"></i> Configuracion de negocio(metodos de pagos)<br>
+         <li class="text-black flex items-start gap-2"><i class="fas fa-circle text-xs text-purple-500 mt-1.5"></i> Configuración de impuestos<br>
+         <li class="text-black flex items-start gap-2"><i class="fas fa-circle text-xs text-purple-500 mt-1.5"></i> Gestión de Tasa de Cambio</td>
+       </tr>
+      </tbody>
+     </table>
+    </div>
+   </section>
+   <!-- SECCIÓN 3: INVENTARIO -->
+   <section id="inventario" class="bg-white rounded-2xl shadow-xl p-8 md:p-12 mb-12 border border-gray-100 break-after">
+    <h2 class="text-4xl font-bold text-black mb-8 flex items-center gap-3 section-title"><i class="fas fa-boxes icon-morado"></i> 3. Módulo de Inventario</h2>
+    <h3 class="text-2xl font-bold text-black mt-10 mb-6 flex items-center gap-3"><i class="fas fa-info-circle icon-morado"></i> ¿Qué hace este módulo?</h3>
+    <p class="text-black text-lg leading-relaxed mb-8">El módulo de inventario es el corazón del sistema. Aquí registras todos los productos que manejas en tu negocio, defines sus características, precios, stock y alertas.</p>
+    <h3 class="text-2xl font-bold text-black mt-10 mb-6 flex items-center gap-3"><i class="fas fa-star icon-morado"></i> Funcionalidades Principales</h3>
+    <div class="mb-10">
+     <h4 class="text-xl font-bold text-black mb-4 flex items-center gap-2"><i class="fas fa-plus-circle icon-morado"></i> Registrar un Nuevo Producto</h4>
+     <div class="p-6 border-l-4 border-purple-500 bg-purple-50 rounded-lg mb-6">
+      <h5 class="font-bold text-black mb-4 flex items-center gap-2"><i class="fas fa-lightbulb text-purple-600"></i> Ejemplo: Registrando "Pollo Entero"</h5>
+      <div class="grid md:grid-cols-2 gap-4">
+       <div class="bg-white p-4 rounded-lg">
+        <p class="text-black mb-2"><strong class="icon-morado">Nombre:</strong> Pollo Entero</p>
+        <p class="text-black mb-2"><strong class="icon-morado">Categoría:</strong> Aves Frescas</p>
+        <p class="text-black mb-2"><strong class="icon-morado">Unidad:</strong> Kilogramo (Kg)</p>
+        <p class="text-black mb-0"><strong class="icon-morado">Stock actual:</strong> 50 Kg</p>
+       </div>
+       <div class="bg-white p-4 rounded-lg">
+        <p class="text-black mb-2"><strong class="icon-morado">Precio compra:</strong> Bs. 1035.30</p>
+        <p class="text-black mb-2"><strong class="icon-morado">Precio venta:</strong> Bs. 1700.00</p>
+        <p class="text-black mb-2"><strong class="icon-morado">Stock mínimo:</strong> 10 Kg</p>
+        <p class="text-black mb-0"><strong class="icon-morado">IVA:</strong> Exento</p>
+       </div>
+      </div>
+     </div>
+    </div>
+    <h4 class="text-xl font-bold text-black mb-4 flex items-center gap-2"><i class="fas fa-chart-line icon-morado"></i> Control de Stock</h4>
+    <p class="text-black mb-4">El sistema maneja tres estados de stock:</p>
+    <div class="overflow-x-auto mb-10">
+     <table class="w-full border-collapse rounded-lg overflow-hidden shadow-lg">
+      <thead class="gradient-purple text-white">
+       <tr>
+        <th class="p-4 text-left font-bold">Estado</th>
+        <th class="p-4 text-left font-bold">Condición</th>
+        <th class="p-4 text-left font-bold">Acción Recomendada</th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr class="bg-white hover:bg-purple-50 transition-smooth border-b border-gray-200">
+        <td class="p-4"><span class="inline-block px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-semibold"> <i class="fas fa-check-circle mr-1"></i> Normal </span></td>
+        <td class="p-4 text-black">Stock por encima del mínimo</td>
+        <td class="p-4 text-black">Ninguna acción necesaria</td>
+       </tr>
+       <tr class="bg-gray-50 hover:bg-purple-50 transition-smooth border-b border-gray-200">
+        <td class="p-4"><span class="inline-block px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm font-semibold"> <i class="fas fa-exclamation-triangle mr-1"></i> Bajo </span></td>
+        <td class="p-4 text-black">Stock cerca del mínimo</td>
+        <td class="p-4 text-black">Planificar compra pronto</td>
+       </tr>
+       <tr class="bg-white hover:bg-purple-50 transition-smooth">
+        <td class="p-4"><span class="inline-block px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm font-semibold"> <i class="fas fa-times-circle mr-1"></i> Crítico </span></td>
+        <td class="p-4 text-black">Stock por debajo del mínimo</td>
+        <td class="p-4 text-black font-bold">Comprar URGENTE</td>
+       </tr>
+      </tbody>
+     </table>
+    </div>
+    <h4 class="text-xl font-bold text-black mb-4 flex items-center gap-2"><i class="fas fa-percent icon-morado"></i> Configuración de IVA (Muy Importante)</h4>
+    <div class="bg-yellow-50 border-l-4 border-yellow-500 p-6 rounded-lg mb-6">
+     <h5 class="font-bold text-black mb-4 flex items-center gap-2"><i class="fas fa-exclamation-triangle text-yellow-600"></i> Reglas de IVA en Venezuela</h5>
+     <div class="grid md:grid-cols-2 gap-6">
+      <div>
+       <p class="font-bold text-black mb-3 flex items-center gap-2"><i class="fas fa-check text-green-600"></i> Productos EXENTOS de IVA (0%)</p>
+       <ul class="space-y-2">
+        <li class="text-black flex items-start gap-2"><i class="fas fa-circle text-xs text-purple-500 mt-1.5"></i> <span>Productos alimenticios de primera necesidad</span></li>
+        <li class="text-black flex items-start gap-2"><i class="fas fa-circle text-xs text-purple-500 mt-1.5"></i> <span>Carnes frescas (pollo, res, pescado)</span></li>
+        <li class="text-black flex items-start gap-2"><i class="fas fa-circle text-xs text-purple-500 mt-1.5"></i> <span>Huevos, leche fresca</span></li>
+        <li class="text-black flex items-start gap-2"><i class="fas fa-circle text-xs text-purple-500 mt-1.5"></i> <span>Frutas y vegetales frescos</span></li>
+       </ul>
+      </div>
+      <div>
+       <p class="font-bold text-black mb-3 flex items-center gap-2"><i class="fas fa-times text-red-600"></i> Productos GRAVADOS con IVA (16%)</p>
+       <ul class="space-y-2">
+        <li class="text-black flex items-start gap-2"><i class="fas fa-circle text-xs text-purple-500 mt-1.5"></i> <span>Productos procesados (embutidos, enlatados)</span></li>
+        <li class="text-black flex items-start gap-2"><i class="fas fa-circle text-xs text-purple-500 mt-1.5"></i> <span>Lácteos procesados (quesos, cremas, yogures)</span></li>
+        <li class="text-black flex items-start gap-2"><i class="fas fa-circle text-xs text-purple-500 mt-1.5"></i> <span>Productos de limpieza y aseo</span></li>
+       </ul>
+      </div>
+     </div>
+     <div class="mt-4 p-4 bg-white rounded-lg">
+      <p class="text-black font-bold m-0 flex items-center gap-2"><i class="fas fa-exclamation-circle text-red-600"></i> Es crucial configurar esto correctamente para facturar bien y cumplir con el SENIAT.</p>
+     </div>
+    </div>
+    <h4 class="text-xl font-bold text-black mb-4 flex items-center gap-2"><i class="fas fa-th icon-morado"></i> Panel de Gestión de Productos</h4>
+    <div class="bg-white p-6 rounded-xl border-2 border-gray-200 shadow-md mb-6">
+     <p class="font-bold text-black mb-4 flex items-center gap-2"><i class="fas fa-chart-pie icon-morado"></i> Tarjetas Informativas de ejemplo:</p>
+     <div class="grid md:grid-cols-4 gap-4">
+      <div class="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500">
+       <p class="text-sm text-black mb-1">Total Productos</p>
+       <p class="text-3xl font-bold text-black">11</p>
+      </div>
+      <div class="bg-green-50 p-4 rounded-lg border-l-4 border-green-500">
+       <p class="text-sm text-black mb-1">Unidades en Stock</p>
+       <p class="text-3xl font-bold text-black">1.107,21</p>
+      </div>
+      <div class="bg-red-50 p-4 rounded-lg border-l-4 border-red-500">
+       <p class="text-sm text-black mb-1">Bajo Stock / Agotados</p>
+       <p class="text-3xl font-bold text-black">1</p>
+      </div>
+      <div class="bg-purple-50 p-4 rounded-lg border-l-4 border-purple-500">
+       <p class="text-sm text-black mb-1">Valor del Inventario</p>
+       <p class="text-2xl font-bold text-black">Bs. 59.118,60</p>
+      </div>
+     </div>
+    </div>
+    <h4 class="text-xl font-bold text-black mb-4 flex items-center gap-2"><i class="fas fa-filter icon-morado"></i> Filtros y Acciones Rápidas</h4>
+    <div class="bg-gray-50 p-5 rounded-lg mb-6">
+     <div class="grid md:grid-cols-3 gap-4 mb-4">
+      <div>
+       <p class="text-black font-bold mb-2">Filtrar por Categoría</p>
+       <p class="text-black text-sm">Todas las categorías</p>
+      </div>
+      <div>
+       <p class="text-black font-bold mb-2">Filtrar por Stock</p>
+       <p class="text-black text-sm">Todo el stock</p>
+      </div>
+      <div>
+       <p class="text-black font-bold mb-2">Buscar Producto</p>
+       <p class="text-black text-sm">Por nombre o código</p>
+      </div>
+     </div>
+     <div class="flex gap-3"><button class="bg-purple-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-purple-700 transition-smooth"> <i class="fas fa-plus-circle mr-2"></i>Nuevo Producto </button> <button class="bg-blue-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-blue-700 transition-smooth"> <i class="fas fa-sync mr-2"></i>Actualizar </button>
+     </div>
+    </div>
+    <h4 class="text-xl font-bold text-black mb-4 flex items-center gap-2"><i class="fas fa-list icon-morado"></i> Lista de Productos con Acciones</h4>
+    <div class="overflow-x-auto">
+     <table class="w-full border-collapse rounded-lg overflow-hidden shadow-lg">
+      <thead class="gradient-purple text-white">
+       <tr>
+        <th class="p-3 text-left font-bold">Código</th>
+        <th class="p-3 text-left font-bold">Producto</th>
+        <th class="p-3 text-left font-bold">Categoría</th>
+        <th class="p-3 text-left font-bold">Precio (Bs)</th>
+        <th class="p-3 text-left font-bold">Stock</th>
+        <th class="p-3 text-left font-bold">Stock Mín.</th>
+        <th class="p-3 text-left font-bold">Unidad</th>
+        <th class="p-3 text-left font-bold">Estado</th>
+        <th class="p-3 text-left font-bold">Acciones</th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr class="bg-white hover:bg-purple-50 transition-smooth border-b border-gray-200">
+        <td class="p-3 text-black font-bold">#06</td>
+        <td class="p-3"><p class="text-black font-bold">Crema de leche</p><p class="text-sm text-gray-600">En existencia</p></td>
+        <td class="p-3 text-black">Lacteos</td>
+        <td class="p-3"><p class="text-black font-bold">Bs 1264.79</p><p class="text-sm text-gray-600">$4,83</p></td>
+        <td class="p-3 text-black font-bold">40</td>
+        <td class="p-3 text-black">10</td>
+        <td class="p-3 text-black">Unidad</td>
+        <td class="p-3"><span class="inline-block px-3 py-1 bg-green-100 text-green-800 rounded-full text-xs font-semibold"> Disponible </span></td>
+        <td class="p-3">
+         <div class="flex gap-2"><button class="text-blue-600 hover:text-blue-800" title="Editar"> <i class="fas fa-edit"></i> </button> <button class="text-green-600 hover:text-green-800" title="Actualizar Stock"> <i class="fas fa-boxes"></i> </button> <button class="text-purple-600 hover:text-purple-800" title="Ver Detalles"> <i class="fas fa-eye"></i> </button> <button class="text-red-600 hover:text-red-800" title="Eliminar"> <i class="fas fa-trash"></i> </button>
+         </div></td>
+       </tr>
+      </tbody>
+     </table>
+    </div>
+    <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-lg mt-6 flex items-start gap-3"><i class="fas fa-info-circle text-blue-600 text-xl"></i>
+     <div>
+      <p class="font-bold text-black mb-1">Acciones Disponibles:</p>
+      <ul class="space-y-1">
+       <li class="text-black flex items-center gap-2"><i class="fas fa-edit text-blue-600 text-sm"></i> <span><strong>Editar:</strong> Modificar datos del producto (nombre, precio, categoría, etc.)</span></li>
+       <li class="text-black flex items-center gap-2"><i class="fas fa-boxes text-green-600 text-sm"></i> <span><strong>Actualizar Stock:</strong> Ajustar manualmente la cantidad en inventario</span></li>
+       <li class="text-black flex items-center gap-2"><i class="fas fa-eye text-purple-600 text-sm"></i> <span><strong>Ver Detalles:</strong> Consultar historial y movimientos del producto</span></li>
+       <li class="text-black flex items-center gap-2"><i class="fas fa-trash text-red-600 text-sm"></i> <span><strong>Eliminar:</strong> Borrar el producto del sistema (requiere confirmación)</span></li>
+      </ul>
+     </div>
+    </div>
+    <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 rounded-lg mt-4 flex items-start gap-3"><i class="fas fa-exclamation-triangle text-yellow-600 text-xl"></i>
+     <div>
+      <p class="font-bold text-black mb-1">Advertencia:</p>
+      <p class="text-black m-0">Si cambias el precio de un producto, solo afectará las ventas FUTURAS. Las facturas ya emitidas no se modifican.</p>
+     </div>
+    </div>
+   </section>
+   <!-- SECCIÓN 4: COMPRAS -->
+   <section id="compras" class="bg-white rounded-2xl shadow-xl p-8 md:p-12 mb-12 border border-gray-100 break-after">
+    <h2 class="text-4xl font-bold text-black mb-8 flex items-center gap-3 section-title"><i class="fas fa-shopping-cart icon-morado"></i> 4. Módulo de Compras</h2>
+    <h3 class="text-2xl font-bold text-black mt-10 mb-6 flex items-center gap-3"><i class="fas fa-info-circle icon-morado"></i> ¿Qué hace este módulo?</h3>
+    <p class="text-black text-lg leading-relaxed mb-8">Cuando compras productos a tus proveedores, registras la compra aquí. El sistema automáticamente <strong>aumenta el stock</strong> en tu inventario y registra los costos.</p>
+    <h3 class="text-2xl font-bold text-black mt-10 mb-6 flex items-center gap-3"><i class="fas fa-star icon-morado"></i> Funcionalidades Principales</h3>
+    <div class="mb-10">
+     <h4 class="text-xl font-bold text-black mb-4 flex items-center gap-2"><i class="fas fa-address-book icon-morado"></i> Directorio de Proveedores</h4>
+     <p class="text-black mb-4">Antes de registrar compras, debes tener tus proveedores registrados en el sistema:</p>
+     <div class="bg-blue-50 p-6 rounded-lg border-l-4 border-blue-500 mb-6">
+      <h5 class="font-bold text-black mb-4 flex items-center gap-2"><i class="fas fa-plus-circle text-blue-600"></i> Registrar / Editar Proveedor</h5>
+      <div class="bg-white p-5 rounded-lg">
+       <div class="space-y-4">
+        <div>
+         <p class="font-bold text-black mb-2">Nombre de la Empresa / Proveedor *</p>
+         <p class="text-black text-sm ml-6">Ej: Avícola La Esperanza</p>
+        </div>
+        <div>
+         <p class="font-bold text-black mb-2">Teléfono / Contacto</p>
+         <p class="text-black text-sm ml-6">Ej: 0412-1234567</p>
+        </div>
+        <div>
+         <p class="font-bold text-black mb-2">Dirección Fiscal / Ubicación</p>
+         <p class="text-black text-sm ml-6">Ej: Zona Industrial Barquisimeto</p>
+        </div>
+       </div>
+       <div class="mt-4 pt-4 border-t border-gray-300"><button class="bg-purple-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-purple-700 transition-smooth"> <i class="fas fa-save mr-2"></i>Guardar Proveedor </button>
+       </div>
+      </div>
+     </div>
+     <div class="bg-white p-5 rounded-lg border-2 border-gray-200 shadow-md mb-6">
+      <p class="font-bold text-black mb-3">Tarjetas Informativas del Módulo</p>
+      <div class="grid md:grid-cols-3 gap-4">
+       <div class="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500">
+        <p class="text-sm text-black mb-1">Total Proveedores</p>
+        <p class="text-3xl font-bold text-black">8</p>
+       </div>
+       <div class="bg-green-50 p-4 rounded-lg border-l-4 border-green-500">
+        <p class="text-sm text-black mb-1">Compras del Mes</p>
+        <p class="text-3xl font-bold text-black">24</p>
+       </div>
+       <div class="bg-purple-50 p-4 rounded-lg border-l-4 border-purple-500">
+        <p class="text-sm text-black mb-1">Total Invertido</p>
+        <p class="text-2xl font-bold text-black">Bs. 1.250.000,00</p>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="mb-10">
+     <h4 class="text-xl font-bold text-black mb-4 flex items-center gap-2"><i class="fas fa-clipboard-list icon-morado"></i> Registrar una Compra</h4>
+     <div class="p-6 border-l-4 border-purple-500 bg-purple-50 rounded-lg mb-6">
+      <h5 class="font-bold text-black mb-4 flex items-center gap-2"><i class="fas fa-lightbulb text-purple-600"></i> Ejemplo: Comprando 100 kg de Pollo</h5>
+      <div class="space-y-4">
+       <div class="bg-white p-4 rounded-lg">
+        <p class="font-bold text-black mb-2 flex items-center gap-2"><i class="fas fa-arrow-right icon-morado text-sm"></i> Paso 1: Selecciona el proveedor</p>
+        <p class="text-black ml-6">Ejemplo: "Avícola Los Andes C.A."</p>
+       </div>
+       <div class="bg-white p-4 rounded-lg">
+        <p class="font-bold text-black mb-2 flex items-center gap-2"><i class="fas fa-arrow-right icon-morado text-sm"></i> Paso 2: Selecciona el proveedor del directorio</p>
+        <p class="text-black ml-6 text-sm">Elige de tu directorio de proveedores registrados</p>
+       </div>
+       <div class="bg-white p-4 rounded-lg">
+        <p class="font-bold text-black mb-3 flex items-center gap-2"><i class="fas fa-arrow-right icon-morado text-sm"></i> Paso 3: Agrega los productos</p>
+        <div class="ml-6 space-y-1">
+         <p class="text-black"><strong class="icon-morado">Producto:</strong> Pollo Entero</p>
+         <p class="text-black"><strong class="icon-morado">Cantidad:</strong> 100 Kg</p>
+         <p class="text-black"><strong class="icon-morado">Precio unitario:</strong> Bs. 1035.30</p>
+         <p class="text-black font-bold"><strong class="icon-morado">Subtotal:</strong> Bs. 103,530.00</p>
+        </div>
+       </div>
+       <div class="bg-white p-4 rounded-lg">
+        <p class="font-bold text-black mb-2 flex items-center gap-2"><i class="fas fa-arrow-right icon-morado text-sm"></i> Paso 4: Confirma la compra</p>
+       </div>
+       <div class="bg-green-50 p-4 rounded-lg border-2 border-green-500">
+        <p class="font-bold text-black mb-2 flex items-center gap-2"><i class="fas fa-check-circle text-green-600"></i> Resultado</p>
+        <p class="text-black ml-6">El stock de "Pollo Entero" aumenta automáticamente de 50 kg a <strong>150 kg</strong></p>
+       </div>
+      </div>
+     </div>
+    </div>
+    <h4 class="text-xl font-bold text-black mb-4 flex items-center gap-2"><i class="fas fa-calculator icon-morado"></i> Cálculo de IVA en Compras</h4>
+    <p class="text-black mb-4">Si compras productos con IVA, el sistema calcula automáticamente:</p>
+    <div class="p-6 border-l-4 border-blue-500 bg-blue-50 rounded-lg">
+     <h5 class="font-bold text-black mb-4">Ejemplo de Compra Mixta</h5>
+     <div class="bg-white p-4 rounded-lg mb-4">
+      <p class="font-bold text-black mb-3">Productos comprados:</p>
+      <ul class="space-y-2">
+       <li class="text-black flex items-start gap-2"><i class="fas fa-circle text-xs text-purple-500 mt-1.5"></i> <span>Pollo Entero (Exento): 100 kg × Bs. 1035.30 = <strong>Bs. 103,530.00</strong></span></li>
+       <li class="text-black flex items-start gap-2"><i class="fas fa-circle text-xs text-purple-500 mt-1.5"></i> <span>Crema de Leche (Gravado): 50 u × Bs. 1264.79 = <strong>Bs. 63,239.50</strong></span></li>
+      </ul>
+     </div>
+     <div class="bg-white p-4 rounded-lg">
+      <p class="font-bold text-black mb-3">Cálculo del total:</p>
+      <div class="space-y-2">
+       <p class="text-black">Subtotal Exento: <strong>Bs. 2,500.00</strong></p>
+       <p class="text-black">Subtotal Gravado: <strong>Bs. 300.00</strong></p>
+       <p class="text-black">IVA (16% sobre Bs. 300.00): <strong class="text-purple-700">Bs. 48.00</strong></p>
+       <hr class="my-3 border-gray-300">
+       <p class="text-black text-xl font-bold">TOTAL A PAGAR: <strong class="text-purple-700">Bs. 2,848.00</strong></p>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- SECCIÓN 5: VENTAS -->
+   <section id="ventas" class="bg-white rounded-2xl shadow-xl p-8 md:p-12 mb-12 border border-gray-100 break-after">
+    <h2 class="text-4xl font-bold text-black mb-8 flex items-center gap-3 section-title"><i class="fas fa-cash-register icon-morado"></i> 5. Módulo de Ventas</h2>
+    <h3 class="text-2xl font-bold text-black mt-10 mb-6 flex items-center gap-3"><i class="fas fa-info-circle icon-morado"></i> ¿Qué hace este módulo?</h3>
+    <p class="text-black text-lg leading-relaxed mb-4">Este es tu punto de venta. Aquí se ofrece el servico de compra/venta a los clientes y se genera las facturas. 
+    <br> El sistema automáticamente:</p>
+    <div class="grid md:grid-cols-2 gap-4 mb-8">
+     <div class="p-4 bg-green-50 border-l-4 border-green-500 rounded-lg">
+      <p class="text-black flex items-center gap-2 m-0"><i class="fas fa-check-circle text-green-600"></i> <span>Descuenta el stock vendido del inventario</span></p>
+     </div>
+     <div class="p-4 bg-green-50 border-l-4 border-green-500 rounded-lg">
+      <p class="text-black flex items-center gap-2 m-0"><i class="fas fa-check-circle text-green-600"></i> <span>Calcula el IVA según el tipo de producto</span></p>
+     </div>
+     <div class="p-4 bg-green-50 border-l-4 border-green-500 rounded-lg">
+      <p class="text-black flex items-center gap-2 m-0"><i class="fas fa-check-circle text-green-600"></i> <span>Genera una factura con formato fiscal válido</span></p>
+     </div>
+     <div class="p-4 bg-green-50 border-l-4 border-green-500 rounded-lg">
+      <p class="text-black flex items-center gap-2 m-0"><i class="fas fa-check-circle text-green-600"></i> <span>Registra la venta para análisis posterior</span></p>
+     </div>
+    </div>
+    <h3 class="text-2xl font-bold text-black mt-10 mb-6 flex items-center gap-3"><i class="fas fa-star icon-morado"></i> Funcionalidades Principales</h3>
+    <div class="mb-10">
+     <h4 class="text-xl font-bold text-black mb-4 flex items-center gap-2"><i class="fas fa-receipt icon-morado"></i> Generar una Factura</h4>
+     <div class="p-6 border-l-4 border-purple-500 bg-purple-50 rounded-lg mb-6">
+      <h5 class="font-bold text-black mb-4 flex items-center gap-2"><i class="fas fa-lightbulb text-purple-600"></i> Ejemplo: Venta a un Cliente</h5>
+      <div class="space-y-4">
+       <div class="bg-white p-4 rounded-lg">
+        <p class="font-bold text-black mb-2 flex items-center gap-2"><i class="fas fa-arrow-right icon-morado text-sm"></i> Paso 1: Busca los productos</p>
+        <p class="text-black ml-6 text-sm">(Puedes buscar por nombre o código)</p>
+       </div>
+       <div class="bg-white p-4 rounded-lg">
+        <p class="font-bold text-black mb-3 flex items-center gap-2"><i class="fas fa-arrow-right icon-morado text-sm"></i> Paso 2: Agrega al carrito</p>
+        <div class="ml-6 space-y-2">
+         <p class="text-black">Pollo Entero: 5 kg × Bs. 1035.30 = <strong>Bs. 5,176,50</strong></p>
+         <p class="text-black">Crema de Leche: 5 unid × Bs. 1264.79 = <strong>Bs. 6,323.95</strong></p>
+        </div>
+       </div>
+       <div class="bg-white p-4 rounded-lg">
+        <p class="font-bold text-black mb-3 flex items-center gap-2"><i class="fas fa-arrow-right icon-morado text-sm"></i> Paso 3: Revisa el cálculo automático(Resumen de la compra)</p>
+        <div class="ml-6 space-y-1 bg-gray-50 p-3 rounded">
+         <p class="text-black">Subtotal Exento (Pollo): Bs. 5,176.50</p>
+         <p class="text-black">Subtotal Gravado (Crema): Bs. 6,323.95</p>
+         <p class="text-black">IVA 16% : <strong class="text-purple-700">Bs. 1,011.83</strong></p>
+         <hr class="my-2">
+         <p class="text-black font-bold text-lg">TOTAL: <strong class="text-purple-700">Bs. 12,512.28</strong></p>
+        </div>
+       </div>
+       <div class="bg-white p-4 rounded-lg">
+        <p class="font-bold text-black mb-2 flex items-center gap-2"><i class="fas fa-arrow-right icon-morado text-sm"></i> Paso 4: Selecciona forma de pago</p>
+        <p class="text-black ml-6 text-sm">(Efectivo(Bolivares o divisas),Punto de venta, Transferencia, Pago móvil o Pago mixto)</p>
+       </div>
+       <div class="bg-white p-4 rounded-lg">
+        <p class="font-bold text-black mb-2 flex items-center gap-2"><i class="fas fa-arrow-right icon-morado text-sm"></i> Paso 5: Confirma la venta</p>
+       </div>
+       <div class="bg-green-50 p-4 rounded-lg border-2 border-green-500">
+        <p class="font-bold text-black mb-2 flex items-center gap-2"><i class="fas fa-check-circle text-green-600"></i> Resultado</p>
+        <p class="text-black ml-6">Se genera la factura <strong>VEN-000124</strong> y el stock se descuenta automáticamente</p>
+       </div>
+      </div>
+     </div>
+    </div>
+    <h4 class="text-xl font-bold text-black mb-4 flex items-center gap-2"><i class="fas fa-ban icon-morado"></i> Validaciones de Seguridad</h4>
+    <p class="text-black mb-4">El sistema NO te permitirá:</p>
+    <div class="grid md:grid-cols-2 gap-4">
+     <div class="p-4 bg-red-50 border-l-4 border-red-500 rounded-lg">
+      <p class="text-black flex items-center gap-2 m-0"><i class="fas fa-times-circle text-red-600"></i> <span>Vender más cantidad de la que hay en stock</span></p>
+     </div>
+     <div class="p-4 bg-red-50 border-l-4 border-red-500 rounded-lg">
+      <p class="text-black flex items-center gap-2 m-0"><i class="fas fa-times-circle text-red-600"></i> <span>Vender productos sin precio configurado</span></p>
+     </div>
+     <div class="p-4 bg-red-50 border-l-4 border-red-500 rounded-lg">
+      <p class="text-black flex items-center gap-2 m-0"><i class="fas fa-times-circle text-red-600"></i> <span>Generar facturas sin productos</span></p>
+     </div>
+    </div>
+    <h4 class="text-xl font-bold text-black mb-4 mt-10 flex items-center gap-2"><i class="fas fa-file-invoice icon-morado"></i> Formato de Factura</h4>
+    <p class="text-black mb-4">Las facturas generadas incluyen toda la información fiscal requerida:</p>
+    <div class="grid md:grid-cols-2 gap-4">
+     <div class="p-4 bg-blue-50 rounded-lg">
+      <ul class="space-y-2">
+       <li class="text-black flex items-start gap-2"><i class="fas fa-circle text-xs text-purple-500 mt-1.5"></i> <span>Número de factura correlativo</span></li>
+       <li class="text-black flex items-start gap-2"><i class="fas fa-circle text-xs text-purple-500 mt-1.5"></i> <span>RIF de tu empresa</span></li>
+       <li class="text-black flex items-start gap-2"><i class="fas fa-circle text-xs text-purple-500 mt-1.5"></i> <span>Fecha y hora</span></li>
+       <li class="text-black flex items-start gap-2"><i class="fas fa-circle text-xs text-purple-500 mt-1.5"></i> <span>Detalle de productos</span></li>
+      </ul>
+     </div>
+     <div class="p-4 bg-blue-50 rounded-lg">
+      <ul class="space-y-2">
+       <li class="text-black flex items-start gap-2"><i class="fas fa-circle text-xs text-purple-500 mt-1.5"></i> <span>Desglose de IVA (exentos y gravados)</span></li>
+       <li class="text-black flex items-start gap-2"><i class="fas fa-circle text-xs text-purple-500 mt-1.5"></i> <span>Total a pagar</span></li>
+       <li class="text-black flex items-start gap-2"><i class="fas fa-circle text-xs text-purple-500 mt-1.5"></i> <span>Forma de pago</span></li>
+      </ul>
+     </div>
+    </div>
+   </section>
+   <!-- SECCIÓN 6: CONFIGURACIÓN -->
+   <section id="configuracion" class="bg-white rounded-2xl shadow-xl p-8 md:p-12 mb-12 border border-gray-100 break-after">
+    <h2 class="text-4xl font-bold text-black mb-8 flex items-center gap-3 section-title"><i class="fas fa-cog icon-morado"></i> 6. Módulo de Configuración</h2>
+    <h3 class="text-2xl font-bold text-black mt-10 mb-6 flex items-center gap-3"><i class="fas fa-info-circle icon-morado"></i> ¿Qué hace este módulo?</h3>
+    <p class="text-black text-lg leading-relaxed mb-8">Aquí se configuran los parámetros generales del sistema. <strong>Solo los administradores y super administradores</strong> tienen acceso completo a este módulo.</p>
+    <h3 class="text-2xl font-bold text-black mt-10 mb-6 flex items-center gap-3"><i class="fas fa-tools icon-morado"></i> Secciones de Configuración</h3>
+    <p class="text-black mb-6">El módulo de configuración está organizado en 5 secciones principales:</p>
+    <div class="bg-white p-5 rounded-lg border-2 border-gray-200 shadow-md mb-8">
+     <p class="font-bold text-black mb-3">Sistema Na'Guara - Secciones:</p>
+     <div class="grid md:grid-cols-5 gap-3">
+      <div class="bg-purple-50 p-3 rounded-lg text-center"><i class="fas fa-store text-purple-600 text-2xl mb-2"></i>
+       <p class="text-black text-sm font-bold">Mi Empresa</p>
+      </div>
+      <div class="bg-blue-50 p-3 rounded-lg text-center"><i class="fas fa-folder text-blue-600 text-2xl mb-2"></i>
+       <p class="text-black text-sm font-bold">Categorías</p>
+      </div>
+      <div class="bg-green-50 p-3 rounded-lg text-center"><i class="fas fa-cogs text-green-600 text-2xl mb-2"></i>
+       <p class="text-black text-sm font-bold">Config. Negocio</p>
+      </div>
+      <div class="bg-yellow-50 p-3 rounded-lg text-center"><i class="fas fa-dollar-sign text-yellow-600 text-2xl mb-2"></i>
+       <p class="text-black text-sm font-bold">Tasa de Cambio</p>
+      </div>
+      <div class="bg-red-50 p-3 rounded-lg text-center"><i class="fas fa-database text-red-600 text-2xl mb-2"></i>
+       <p class="text-black text-sm font-bold">Copias Seguridad</p>
+      </div>
+     </div>
+    </div>
+    <h3 class="text-2xl font-bold text-black mt-10 mb-6 flex items-center gap-3"><i class="fas fa-list-ul icon-morado"></i> Configuraciones Disponibles</h3>
+    <div class="space-y-6">
+     <div class="p-6 border-2 border-gray-200 rounded-xl hover:border-purple-400 transition-smooth">
+      <h4 class="text-xl font-bold text-black mb-3 flex items-center gap-2"><i class="fas fa-store icon-morado"></i> Información de Mi Empresa</h4>
+      <p class="text-black mb-4">Configura los datos de tu negocio que aparecerán en las facturas:</p>
+      <div class="bg-blue-50 p-5 rounded-lg">
+       <div class="space-y-4">
+        <div>
+         <p class="font-bold text-black mb-1">Nombre de la Empresa *</p>
+         <p class="text-black text-sm">Na'Guara</p>
+         <p class="text-xs text-gray-600 mt-1">Este nombre aparecerá en facturas y reportes</p>
+        </div>
+        <div>
+         <p class="font-bold text-black mb-1">RIF *</p>
+         <p class="text-black text-sm">J-123456789</p>
+         <p class="text-xs text-gray-600 mt-1">Registro de Información Fiscal</p>
+        </div>
+        <div>
+         <p class="font-bold text-black mb-1">Dirección</p>
+         <p class="text-black text-sm">Barquisimeto, Venezuela</p>
+        </div>
+        <div>
+         <p class="font-bold text-black mb-1">Teléfono</p>
+         <p class="text-black text-sm">(0412) 123-4567</p>
+        </div>
+        <div>
+         <p class="font-bold text-black mb-1">Email</p>
+         <p class="text-black text-sm">PollosNaguara@gmail.com</p>
+        </div>
+        <div>
+         <p class="font-bold text-black mb-1">Mensaje en Facturas</p>
+         <p class="text-black text-sm">¡Gracias por su compra!</p>
+         <p class="text-xs text-gray-600 mt-1">Mensaje que aparece al pie de las facturas</p>
+        </div>
+       </div>
+       <div class="mt-5 pt-4 border-t border-gray-300"><button class="bg-purple-600 text-white px-6 py-3 rounded-lg font-bold hover:bg-purple-700 transition-smooth"> <i class="fas fa-save mr-2"></i>Guardar Información </button>
+       </div>
+      </div>
+     </div>
+     <div class="p-6 border-2 border-gray-200 rounded-xl hover:border-purple-400 transition-smooth">
+      <h4 class="text-xl font-bold text-black mb-3 flex items-center gap-2"><i class="fas fa-folder icon-morado"></i> Categorías de Productos</h4>
+      <p class="text-black mb-3">Crea y gestiona las categorías para organizar tu inventario:</p>
+      <div class="grid md:grid-cols-2 gap-2">
+       <div class="flex items-center gap-2 text-black"><i class="fas fa-tag text-purple-500"></i> <span>Aves Frescas</span>
+       </div>
+       <div class="flex items-center gap-2 text-black"><i class="fas fa-tag text-purple-500"></i> <span>Carnes Rojas</span>
+       </div>
+       <div class="flex items-center gap-2 text-black"><i class="fas fa-tag text-purple-500"></i> <span>Lácteos</span>
+       </div>
+       <div class="flex items-center gap-2 text-black"><i class="fas fa-tag text-purple-500"></i> <span>Embutidos</span>
+       </div>
+      </div>
+     </div>
+     <div class="p-6 border-2 border-gray-200 rounded-xl hover:border-purple-400 transition-smooth">
+      <h4 class="text-xl font-bold text-black mb-3 flex items-center gap-2"><i class="fas fa-bell icon-morado"></i> Configuración de Alertas</h4>
+      <p class="text-black mb-3">Define cuándo quieres recibir alertas:</p>
+      <ul class="space-y-2">
+       <li class="text-black flex items-start gap-2"><i class="fas fa-circle text-xs text-purple-500 mt-1.5"></i> <span>Nivel de stock para considerar "crítico"</span></li>
+      </ul>
+     </div>
+    </div>
+   </section>
+   <!-- SECCIÓN 7: SOLUCIÓN DE PROBLEMAS -->
+   <section id="problemas" class="bg-white rounded-2xl shadow-xl p-8 md:p-12 mb-12 border border-gray-100">
+    <h2 class="text-4xl font-bold text-black mb-8 flex items-center gap-3 section-title"><i class="fas fa-question-circle icon-morado"></i> 7. Solución de Problemas Comunes</h2>
+    <div class="space-y-8">
+        <!-- Problema 1 -->
+     <div class="p-6 border-2 border-gray-200 rounded-xl">
+      <h3 class="text-xl font-bold text-black mb-4 flex items-center gap-2"><i class="fas fa-exclamation-circle text-red-600"></i> Problema: "No puedo agregar un producto al carrito"</h3>
+      <div class="space-y-4">
+       <div class="p-4 bg-yellow-50 border-l-4 border-yellow-500 rounded-lg">
+        <p class="font-bold text-black mb-2">Causa 1: Stock insuficiente</p>
+        <p class="text-black mb-2"><strong>Síntoma:</strong> Mensaje rojo "Stock insuficiente"</p>
+        <p class="text-black m-0"><strong>Solución:</strong> Ve a Inventario, verifica el stock real, ofrece al cliente la cantidad disponible o registra una compra urgente.</p>
+       </div>
+       <div class="p-4 bg-yellow-50 border-l-4 border-yellow-500 rounded-lg">
+        <p class="font-bold text-black mb-2">Causa 2: El producto no existe en el inventario</p>
+        <p class="text-black mb-2"><strong>Síntoma:</strong> El producto no aparece al buscarlo</p>
+        <p class="text-black m-0"><strong>Solución:</strong> Ve a Inventario, verifica que el producto exista. Si no existe, crea un nuevo producto y regístralo primero.</p>
+       </div>
+       <div class="p-4 bg-yellow-50 border-l-4 border-yellow-500 rounded-lg">
+        <p class="font-bold text-black mb-2">Causa 3: Cantidad no válida</p>
+        <p class="text-black mb-2"><strong>Síntoma:</strong> El botón "Agregar" no funciona</p>
+        <p class="text-black m-0"><strong>Solución:</strong> Verifica que ingresaste un número válido (sin letras, sin cero, sin valores negativos)</p>
+       </div>
+      </div>
+     </div>
+     <!-- Problema 2 -->
+     <div class="p-6 border-2 border-gray-200 rounded-xl">
+      <h3 class="text-xl font-bold text-black mb-4 flex items-center gap-2"><i class="fas fa-exclamation-circle text-red-600"></i> Problema: "El sistema está lento o no responde"</h3>
+      <div class="bg-blue-50 p-6 rounded-lg">
+       <p class="font-bold text-black mb-4">Soluciones rápidas:</p>
+       <ol class="space-y-3">
+        <li class="text-black flex items-start gap-3"><span class="font-bold text-purple-700">1.</span> <span><strong>Verifica tu conexión a internet:</strong> Abre otra página web para confirmar</span></li>
+        <li class="text-black flex items-start gap-3"><span class="font-bold text-purple-700">2.</span> <span><strong>Cierra pestañas innecesarias:</strong> Libera memoria del navegador</span></li>
+        <li class="text-black flex items-start gap-3"><span class="font-bold text-purple-700">3.</span> <span><strong>Reinicia el navegador:</strong> Cierra y vuelve a abrir</span></li>
+        <li class="text-black flex items-start gap-3"><span class="font-bold text-purple-700">4.</span> <span><strong>Si persiste:</strong> Contacta al administrador o soporte técnico</span></li>
+       </ol>
+      </div>
+     </div>
+     <!-- Ayuda Adicional -->
+     <div class="p-6 bg-blue-50 border-l-4 border-blue-500 rounded-lg">
+      <h3 class="text-xl font-bold text-black mb-4 flex items-center gap-2"><i class="fas fa-headset text-blue-600"></i> ¿Necesitas más ayuda?</h3>
+      <p class="font-bold text-black mb-3">Contacta al Administrador del Sistema:</p>
+      <p class="text-black mb-2">Si ninguna de estas soluciones funciona, contacta al administrador con:</p>
+      <ul class="space-y-2 mt-3">
+       <li class="text-black flex items-start gap-2"><i class="fas fa-circle text-xs text-blue-500 mt-1.5"></i> <span>Descripción detallada del problema</span></li>
+       <li class="text-black flex items-start gap-2"><i class="fas fa-circle text-xs text-blue-500 mt-1.5"></i> <span>Qué estabas haciendo cuando ocurrió</span></li>
+       <li class="text-black flex items-start gap-2"><i class="fas fa-circle text-xs text-blue-500 mt-1.5"></i> <span>Captura de pantalla del error (si es posible)</span></li>
+      </ul>
+     </div>
+    </div>
+   </section>
+  </main>
+  <!-- FOOTER -->
+  <footer class="gradient-purple text-white py-12 text-center mt-12 relative">
+   <div class="max-w-4xl mx-auto px-6">
+    <div class="mb-4"><i class="fas fa-book text-4xl mb-3"></i>
+    </div>
+    <h3 class="text-2xl font-bold mb-2">Manual de Usuario - Sistema Naguara</h3>
+    <p class="text-purple-100 mb-4">Versión 1.0 | 2025</p>
+    <div class="border-t border-purple-300/30 pt-4 mt-4">
+     <p class="text-sm text-purple-100">Este manual contiene información detallada sobre las funcionalidades del sistema</p>
+     <p class="text-sm text-purple-100 mt-2">Para soporte técnico, contacta al administrador del sistema</p>
+    </div>
+
+    <!-- Nombres del Equipo -->
+    <div class="mt-8 pt-6 border-t border-purple-300/30">
+     <p class="text-xs text-purple-200 opacity-60">Equipo de Desarrollo: Jesús Camacho, Fabián Da Cal, Enrique Perez, Susej Viscaya y Mauricio Valera.</p>
+     <p class="text-xs text-purple-200 opacity-60 mt-2">© 2025 Sistema Administrativo Naguara. Todos los derechos reservados.</p>
+    </div>
+
+    <!-- Contacto y Enlaces Sociales -->
+    <div class="flex justify-center gap-6 mt-6">
+     <a href="https://wa.me/584122665517" target="_blank" title="Contactar por WhatsApp" class="text-white hover:text-green-300 transition-smooth text-2xl">
+      <i class="fab fa-whatsapp"></i>
+     </a>
+     <a href="mailto:camachofloresjesus120@gmail.com" title="Enviar correo" class="text-white hover:text-red-300 transition-smooth text-2xl">
+      <i class="fas fa-envelope"></i>
+     </a>
+    </div>
+
+   </div>
+   
+  </footer>
+  <script>
+        document.getElementById('exportPdfBtn').addEventListener('click', function() {
+            const button = this;
+            const originalContent = button.innerHTML;
+            
+            button.disabled = true;
+            button.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Descargando PDF...';
+            
+            // Crear enlace de descarga para el PDF estático
+            const link = document.createElement('a');
+            link.href = '/api/manual/pdf'; // Ruta del backend que sirve el PDF
+            link.download = 'Manual_Usuario_Sistema_Naguara.pdf';
+            link.style.display = 'none';
+            
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            button.innerHTML = '<i class="fas fa-check-circle mr-2"></i> ¡PDF Descargado!';
+            
+            setTimeout(() => {
+                button.disabled = false;
+                button.innerHTML = originalContent;
+            }, 3000);
+        });
+  </script>
+                console.error('Error al generar PDF:', error);
+                button.innerHTML = '<i class="fas fa-exclamation-triangle mr-2"></i> Error al generar PDF';
+                
+                setTimeout(() => {
+                    button.disabled = false;
+                    button.innerHTML = originalContent;
+                }, 3000);
+            }
+        });
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9abeb2f0312b9630',t:'MTc2NTM5MDIyNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
